@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sibuk Produktif – Focus Tool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #1E293B;
+    color: #E5E7EB;
+    padding: 20px;
+}
+.container {
+    max-width: 420px;
+    margin: auto;
+    background: #0F172A;
+    padding: 20px;
+    border-radius: 12px;
+}
+h1 {
+    text-align: center;
+    color: #38BDF8;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #38BDF8;
+    border: none;
+    color: #0F172A;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: none;
+}
+.task {
+    margin-top: 10px;
+    background: #1E293B;
+    padding: 8px;
+    border-radius: 6px;
+}
+small {
+    color: #94A3B8;
+}
+.timer {
+    font-size: 36px;
+    text-align: center;
+    margin: 15px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Sibuk Produktif</h1>
+    <small id="dateTime"></small>
+
+    <h3>🎯 Fokus Saat Ini</h3>
+    <input type="text" id="focusTask" placeholder="Tugas utama hari ini">
+
+    <div class="timer" id="timer">25:00</div>
+    <button onclick="startPomodoro()">Mulai Fokus</button>
+
+    <h3>📝 Task Harian</h3>
+    <input type="text" id="taskInput" placeholder="Tambah task">
+    <button onclick="addTask()">Tambah Task</button>
+    <div id="taskList"></div>
+
+    <h3>📊 Progress Hari Ini</h3>
+    <p>Sesi Fokus: <span id="sessionCount">0</span></p>
+</div>
+
+<script>
+let time = 1500;
+let timerInterval;
+let sessions = 0;
+
+function updateDateTime() {
+    const now = new Date();
+    document.getElementById("dateTime").innerText =
+        now.toLocaleDateString("id-ID", { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) +
+        " • " + now.toLocaleTimeString();
+}
+setInterval(updateDateTime, 1000);
+updateDateTime();
+
+function startPomodoro() {
+    clearInterval(timerInterval);
+    time = 1500;
+    timerInterval = setInterval(() => {
+        time--;
+        const minutes = Math.floor(time / 60);
+        const seconds = time % 60;
+        document.getElementById("timer").innerText =
+            `${minutes}:${seconds.toString().padStart(2,'0')}`;
+        if (time <= 0) {
+            clearInterval(timerInterval);
+            sessions++;
+            document.getElementById("sessionCount").innerText = sessions;
+            alert("Sesi fokus selesai. Istirahat sejenak.");
+        }
+    }, 1000);
+}
+
+function addTask() {
+    const taskInput = document.getElementById("taskInput");
+    if (taskInput.value === "") return;
+    const taskDiv = document.createElement("div");
+    taskDiv.className = "task";
+    taskDiv.innerHTML = "✔️ " + taskInput.value;
+    document.getElementById("taskList").appendChild(taskDiv);
+    taskInput.value = "";
+}
+</script>
+
+</body>
+</html>
